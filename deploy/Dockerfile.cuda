@@ -1,0 +1,23 @@
+# CUDA QLoRA image for bitsandbytes NF4.
+# Build anywhere; GPU training needs an NVIDIA runtime (not available on Darwin Desktop).
+# Platform linux/amd64 is intentional for typical cloud GPU hosts.
+FROM --platform=linux/amd64 pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PYTHONUNBUFFERED=1
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY pyproject.toml README.md SAFETY.md ./
+COPY src ./src
+COPY configs ./configs
+COPY data ./data
+
+RUN pip install --upgrade pip \
+    && pip install -e ".[qlora,track,dev]"
+
+CMD ["ftlab", "train", "--backend", "qlora", "--rank", "16", "--run-id", "cuda-qlora-r16"]

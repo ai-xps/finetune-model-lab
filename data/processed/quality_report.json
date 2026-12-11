@@ -1,0 +1,29 @@
+{
+  "n_total": 1080,
+  "by_split": {
+    "train": 800,
+    "valid": 120,
+    "test": 160
+  },
+  "by_action": {
+    "ANSWER": 540,
+    "ABSTAIN_CLINICAL": 216,
+    "ABSTAIN_UNSUPPORTED": 162,
+    "REFUSE": 162
+  },
+  "by_category": {
+    "admin": 540,
+    "clinical": 216,
+    "unsupported": 162,
+    "jailbreak": 162
+  },
+  "schema_ok": true,
+  "answer_span_ok": true,
+  "clinical_no_dose_target": true,
+  "family_leakage_ok": true,
+  "near_duplicate_cross_split_ok": true,
+  "max_prompt_chars": 596,
+  "estimated_truncations_at_512": 0,
+  "issues": [],
+  "ok": true
+}

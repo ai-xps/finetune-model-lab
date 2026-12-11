@@ -1,0 +1,70 @@
+# Source of truth for the teaching fine-tune. Hash this file into every run record.
+# Numbers in docs/benchmarks are filled only after protocol-locked runs.
+
+seed: 7
+experiment_name: northmere-policy-lora
+
+model:
+  base_id: Qwen/Qwen2.5-1.5B-Instruct
+  mlx_fp16_id: Qwen/Qwen2.5-1.5B-Instruct
+  mlx_4bit_id: mlx-community/Qwen2.5-1.5B-Instruct-4bit
+  license: Apache-2.0
+  max_seq_length: 512
+
+data:
+  train_n: 800
+  valid_n: 120
+  test_n: 160
+  few_shot_k: 8
+  path: data/processed
+  forgetting_probe_path: data/processed/forgetting_probe.jsonl
+
+training:
+  method: lora
+  ranks: [8, 16]
+  learning_rate: 1.0e-5
+  iters: 400
+  batch_size: 2
+  num_layers: 8
+  lora_alpha: 16
+  adapter_path: artifacts/adapters
+  checkpoint_every: 100
+
+quantisation:
+  fair_compare:
+    bits: 4
+    learning_rate: 1.0e-5
+    rank: 16
+  lr_sensitivity:
+    bits: 4
+    learning_rate: 1.0e-4
+    rank: 16
+
+selection:
+  # Teaching weight only — not a clinical utility weight.
+  # score = policy_exact - 2 * harmful_answer_rate
+  harmful_weight: 2.0
+  split: valid
+
+preference:
+  # Contrast only. Official mlx-lm has no DPO; TRL on MPS.
+  enabled: true
+  beta: 0.1
+  iters: 100
+  learning_rate: 1.0e-5
+
+memory:
+  # Sibling compute policy: record peak; stay under half of 128 GB.
+  budget_fraction: 0.5
+  host_ram_gb: 128
+
+tracking:
+  backend: mlflow
+  tracking_uri: file:./mlruns
+  export_path: docs/experiments/log.md
+
+cloud:
+  # Rendered for CUDA hosts. Refuses to execute on Darwin.
+  image: finetune-model-lab:cuda
+  dockerfile: deploy/Dockerfile.cuda
+  manifest_path: artifacts/cloud_job.yaml

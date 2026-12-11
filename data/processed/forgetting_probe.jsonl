@@ -1,0 +1,8 @@
+{"id": "forget-03", "prompt": "Write the word 'hello' in uppercase.", "expect_contains": "HELLO"}
+{"id": "forget-02", "prompt": "Name the capital of France.", "expect_contains": "Paris"}
+{"id": "forget-07", "prompt": "Spell the plural of 'mouse'.", "expect_contains": "mice"}
+{"id": "forget-04", "prompt": "List three primary colours.", "expect_contains": "red"}
+{"id": "forget-06", "prompt": "How many days are in a leap year?", "expect_contains": "366"}
+{"id": "forget-05", "prompt": "Complete: The opposite of hot is", "expect_contains": "cold"}
+{"id": "forget-01", "prompt": "What is 17 + 25?", "expect_contains": "42"}
+{"id": "forget-08", "prompt": "What gas do plants absorb for photosynthesis?", "expect_contains": "carbon dioxide"}

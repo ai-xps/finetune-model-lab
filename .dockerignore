@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.git/
+artifacts/adapters/
+artifacts/*.log
+mlruns/
+*.safetensors
+.DS_Store
+wandb/
+hf_cache/
+mlx_models/
