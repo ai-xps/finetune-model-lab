@@ -6,11 +6,12 @@
 
 **Audience:** Engineers comparing retrieval vs weight updates; interviewers asking about fine-tuning judgement.
 
-**Related projects (sibling paths under `Documents/Projects`):**
+**Related repositories:**
 
-- `Learning/healthcare_intel_platform` — retrieval/facts sibling; not imported
-- `Learning/ai_engineering_bridge` — overall Segment plan
-- `Learning/AI_DS_Learning` — evaluation thinking
+- [healthcare-intel-platform](https://github.com/ai-xps/healthcare-intel-platform) — retrieval and facts; not imported
+- [clinical-term-kg](https://github.com/ai-xps/clinical-term-kg) — synthetic terminology; not imported
+- [ai-engineering-bridge](https://github.com/ai-xps/ai-engineering-bridge) — Segment 1 map
+- [ai-ds-learning](https://github.com/ai-xps/ai-ds-learning) — evaluation method
 
 ---
 
@@ -204,29 +205,29 @@ Optional later strand under the wider plan.
 
 Shared evaluation discipline.
 
-### Q4. software_arc_learn connection?
+### Q4. Where do decision records live?
 
-Experiment hygiene and decision records.
+In this lab's `docs/` and in the platform's `docs/adr/`. This lab does not import either repository.
 
-### Q5. smart_med_triage connection?
+### Q5. Is this a clinical disposition system?
 
-Different problem (disposition). Do not conflate.
+No. This lab trains answer, abstain, and refuse behaviour on fictional staff questions. It is not for patient care.
 
-### Q6. local-ai-lab connection?
+### Q6. Does this lab serve a chat runtime?
 
-Runtime local models for chat/router — not this training lab.
+No. It trains and measures policy behaviour.
 
-### Q7. 01_local_llm_lab connection?
+### Q7. Does this lab study model internals?
 
-Mechanistic understanding labs; complementary learning.
+No. It measures answer, abstain, and refuse. It does not dissect weights.
 
-### Q8. Notion Fine-Tuning project?
+### Q8. Where is the plan outside this repository?
 
-Segment Later / Planning — local path noted.
+In [ai-engineering-bridge](https://github.com/ai-xps/ai-engineering-bridge). Prefer the git evidence when a note and a commit disagree.
 
-### Q9. Magnetic / Gather connection?
+### Q9. Is this connected to any other product?
 
-None.
+No. The public siblings are the platform, the terminology authority, the bridge, and the evaluation vault.
 
 ### Q10. Next question to ask the author?
 

@@ -4,7 +4,7 @@ Teaching lab for **policy** LoRA / QLoRA fine-tuning: when to answer, abstain, o
 
 **Synthetic only. Not clinically validated. Do not use for patient care.** See [SAFETY.md](SAFETY.md).
 
-Sibling retrieval repo (`healthcare_intel_platform`) keeps changing facts. This repo trains behaviour. It does not import that code.
+The sibling retrieval repo [healthcare-intel-platform](https://github.com/ai-xps/healthcare-intel-platform) keeps changing facts. This repo trains behaviour. It does not import that code. The sibling terminology authority [clinical-term-kg](https://github.com/ai-xps/clinical-term-kg) holds synthetic ACS concepts and mappings. Neither package imports this one, and this package does not import them.
 
 ## Quick start
 
